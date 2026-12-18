@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz Navidad, Xime</title>
+<meta name="claude:search" content="Tarjeta navideña animada con un árbol de Navidad de luces de colores parpadeantes sobre fondo nocturno con nieve cayendo y un mensaje de felicitación para Xime. Se parece a una tarjeta de Navidad digital o felicitación para compartir por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: inherit; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #12264a, #060b18 70%); color: #f4f1ea; font-family: Georgia, "Times New Roman", serif; display: flex; flex-direction: column; align-items: center; padding: 24px 16px 40px; overflow-x: hidden; }
+  .snow { position: fixed; top: -10px; color: #fff; opacity: .8; pointer-events: none; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(110vh); } }
+  .tree { margin-top: 12px; display: flex; flex-direction: column; align-items: center; font-size: min(4.4vw, 22px); line-height: 1.15; }
+  .row { display: flex; justify-content: center; }
+  .c { display: inline-block; width: 1em; text-align: center; color: #2fbf5b; }
+  .l { animation: blink 1.2s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; filter: brightness(1.4); } 50% { opacity: .25; } }
+  .star { font-size: 2.2em; color: #ffd84a; animation: glow 1.6s ease-in-out infinite; line-height: 1; }
+  @keyframes glow { 0%,100% { text-shadow: 0 0 6px #ffd84a; } 50% { text-shadow: 0 0 22px #fff3a0; } }
+  .trunk { width: 2.2em; height: 2.2em; background: #6b4423; border-radius: 2px; }
+  .msg { max-width: 460px; text-align: center; margin-top: 26px; }
+  h1 { font-size: clamp(1.5rem, 6vw, 2.1rem); margin: 0 0 14px; color: #ff6b6b; font-weight: 700; }
+  p { font-size: clamp(1rem, 4vw, 1.15rem); line-height: 1.6; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<div class="tree" id="tree" aria-hidden="true"></div>
+<div class="msg">
+  <h1>✨ ¡Feliz Navidad, Xime! ✨</h1>
+  <p>Que esta época esté llena de paz, obtengas todo aquello que deseas y disfrutes de estas fechas acompañada de las personas que amas y que te aman.</p>
+  <p>¡Te admiro mucho y te deseo lo mejor, siempre una vida llena de bondad y bendición, te quiero mucho! 🎁</p>
+</div>
+<script>
+  var tree = document.getElementById('tree');
+  var colors = ['#ff4d4d', '#4da6ff', '#d47bff', '#ffd84a', '#4dffe0'];
+  var star = document.createElement('div');
+  star.className = 'star';
+  star.textContent = '★';
+  tree.appendChild(star);
+  var H = 12;
+  for (var i = 1; i < H; i++) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    for (var j = 0; j < 2 * i - 1; j++) {
+      var s = document.createElement('span');
+      s.className = 'c';
+      if (Math.random() < 0.22) {
+        s.className += ' l';
+        s.textContent = '●';
+        s.style.color = colors[Math.floor(Math.random() * colors.length)];
+        s.style.animationDelay = (Math.random() * 1.2) + 's';
+      } else {
+        s.textContent = '*';
+      }
+      row.appendChild(s);
+    }
+    tree.appendChild(row);
+  }
+  var t = document.createElement('div');
+  t.className = 'trunk';
+  tree.appendChild(t);
+  for (var k = 0; k < 28; k++) {
+    var f = document.createElement('div');
+    f.className = 'snow';
+    f.textContent = '❄';
+    f.style.left = (Math.random() * 100) + 'vw';
+    f.style.fontSize = (8 + Math.random() * 12) + 'px';
+    f.style.animationDuration = (6 + Math.random() * 8) + 's';
+    f.style.animationDelay = (-Math.random() * 10) + 's';
+    document.body.appendChild(f);
+  }
+</script>
+</body>
+</html>
